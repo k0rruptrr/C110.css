@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C110.css / Формы</title>
-<link rel="stylesheet" href="c110.css?v=147b">
+<link rel="stylesheet" href="c110.css?v=06">
 <style>
 [hidden]{display:none!important}
 .c110 .c-display{max-width:560px}
@@ -30,7 +30,7 @@
 <script src="prefs.js?v=night1"></script>
 <body class="c110"><main class="c-display">
 <div class="c-status"><i class="c-signal"></i><i class="c-mail"></i><time id="clock"></time><i class="c-battery"></i></div>
-<h1 class="c-title"><span id="heading">C110.css</span><span id="path">0.4</span></h1>
+<h1 class="c-title"><span id="heading">C110.css</span><span id="path">0.6</span></h1>
 <div class="c-scroll" id="scroll">
 <section id="home" hidden>
 <h2 class="c-banner" data-icon="settings">Элементы</h2>
@@ -92,6 +92,15 @@
 <details><summary>Память</summary><meter value="0.4" aria-label="Заполнено 40 процентов"></meter></details>
 <input type="submit" value="Проверить"><input type="reset" value="Сбросить"><button disabled>Недоступно</button></form></section>
 <section id="iconsPage" hidden><h2 class="c-banner" data-icon="fun">Графика ROM</h2><div id="icons"></div></section>
+<section id="waiting" hidden>
+<h2 class="c-banner" data-icon="settings">Ожидание</h2>
+<div class="c-body" style="text-align:center;justify-items:center">
+<div role="status"><i class="c-spinner" aria-hidden="true"></i> Загрузка…</div>
+<code>&lt;i class="c-spinner"&gt;&lt;/i&gt;</code>
+<div class="c-orbit" role="img" aria-label="Орбита"></div>
+<span>Орбита · ROM 70</span>
+<code>&lt;i class="c-orbit"&gt;&lt;/i&gt;</code>
+</div></section>
 <section id="prefs" hidden><h2 class="c-banner" data-icon="settings">Оформление</h2>
 <div class="c-body"><label class="c-field">Режим<select id="mode"><option value="auto">Авто</option><option value="light">Светлый</option><option value="dark">Тёмный</option></select></label><label class="c-field">Цвет<select id="theme"><option value="blue">Голубой</option><option value="berry">Ягодный</option><option value="leaf">Зелёный</option></select></label>
 <label class="c-field">Начертание<select id="face"><option value="regular">Обычное</option><option value="thin">Тонкое</option><option value="bold">Жирное</option></select></label><label class="c-field">Размер<input type="range" id="size" min="16" max="25" value="20"></label>
@@ -101,4 +110,4 @@
 <footer class="c-keys"><button id="action">Сохранить</button><button id="back">Меню</button></footer>
 </main>
 <dialog id="popup" aria-labelledby="popupTitle"><h2 class="c-title" id="popupTitle"></h2><div id="content" class="c-body"></div><form method="dialog" class="c-keys"><button>Закрыть</button></form></dialog>
-<script src="demo.js"></script></body></html>
+<script src="demo.js?v=06"></script></body></html>

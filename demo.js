@@ -2,7 +2,7 @@ const glyphs=[[6, "signal"], [17, "battery"], [20, "bell"], [21, "mail"], [47, "
 const $=id=>document.getElementById(id),pages=[
  ['wap','Профиль WAP','lock','Сохранить'],['sms','Сообщение','letter','Копировать'],
  ['phone','Набор номера','mobile','Копировать'],['sound','Звуки','bell','Проверить'],
- ['fields','Поля и кнопки','draft','Проверить'],['iconsPage','Графика ROM','checked','Меню'],['prefs','Оформление','home','Готово']]
+ ['fields','Поля и кнопки','draft','Проверить'],['iconsPage','Графика ROM','checked','Меню'],['prefs','Оформление','home','Готово'],['waiting','Ожидание','indicator','Пауза']]
 const sym=n=>'<i aria-hidden="true" class="c-glyph" data-glyph="'+n+'"></i>'
 function time(){$('clock').textContent=new Date().toTimeString().slice(0,5)}
 time();setInterval(time,15000)
@@ -13,7 +13,7 @@ function visit(j){
  pages.forEach(([id],i)=>$(id).hidden=i!==j)
  $('home').hidden=j!==-1
  $('heading').textContent=j<0?'C110.css':'Формы'
- $('path').textContent=j<0?'0.5':'1.'+(j+1)
+ $('path').textContent=j<0?'0.6':'1.'+(j+1)
  $('action').textContent=j<0?'Выбор':pages[j][3]
  $('back').textContent=j<0?'На сайт':'Меню'
  $('scroll').scrollTop=0
@@ -23,6 +23,12 @@ pages.forEach(([,t,n],j)=>{const b=document.createElement('button');b.innerHTML=
 $('back').onclick=()=>page<0?location.assign('index.html'):visit(-1)
 $('action').onclick=async()=>{
  if(page===-1)return visit(last)
+ if(page===7){
+   const paused=!$('waiting').querySelector('.c-spinner').hasAttribute('data-paused')
+   $('waiting').querySelectorAll('.c-spinner,.c-orbit').forEach(el=>el.toggleAttribute('data-paused',paused))
+   $('action').textContent=pages[7][3]=paused?'Продолжить':'Пауза'
+   return
+ }
  if([0,3,4].includes(page))return $([ 'profile','','','volumeForm','inputs'][page]).requestSubmit()
  if(page===1||page===2){
  const x=$(page===1?'text':'digits');if(!x.value)return x.focus()
@@ -65,5 +71,5 @@ for(const [id,name] of glyphs){
 }
 document.addEventListener('keydown',e=>{if($('popup').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
  if(e.key==='Escape')$('back').click()
- if(page===-1&&/^[1-7]$/.test(e.key))visit(+e.key-1)})
-visit(-1)
+ if(page===-1&&/^[1-8]$/.test(e.key))visit(+e.key-1)})
+visit(location.hash==='#waiting'?7:-1)
