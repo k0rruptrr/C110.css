@@ -1,0 +1,32 @@
+#mode{min-height:44px}
+.controls{flex-wrap:wrap}
+.controls label{min-width:120px}
+@media(max-width:480px){.controls label:last-child{flex-basis:100%}}
+:root[data-mode=dark]{color-scheme:dark;background:#0b1426}
+[data-mode=dark] body{background:#0b1426;color:#e3efff}
+[data-mode=dark] :is(header,footer){border-color:#405776}
+[data-mode=dark] section h1 span{color:#ff88b5}
+[data-mode=dark] section:has(h1) nav a{background:#a6d9ff;color:#0c1a34;border-color:#a6d9ff;box-shadow:3px 3px #385177}
+[data-mode=dark] section:has(h1) nav a+a,[data-mode=dark] .controls select{background:#162741;color:#e4f2ff;border-color:#6585ab}
+[data-mode=dark] section:has(h1) nav a:hover{box-shadow:3px 3px #ff88b5}
+[data-mode=dark] article.c110{background:#14263c;box-shadow:0 0 0 2px #648db7,6px 7px #203656}
+[data-mode=dark] .c110{
+ --c-paper:#112239;--c-tint:#233f60;--c-line:#476482;--c-ink:#e0f2ff;
+ --c-sheet:#091523;--c-error:#ff969e;color:var(--c-ink)
+}
+[data-mode=dark] .c110[data-theme=leaf]{--c-paper:#13291f;--c-tint:#234533;--c-line:#486d55;--c-ink:#e4ffdd;--c-sheet:#091a12}
+[data-mode=dark] .c110[data-theme=berry]{--c-paper:#2c1931;--c-tint:#492c50;--c-line:#75517e;--c-ink:#ffeafd;--c-sheet:#1b1020}
+[data-mode=dark] .c110 .c-status{background:var(--c-sheet);color:var(--c-ink);border-color:var(--c-line)}
+[data-mode=dark] .c110 .c-status i{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+[data-mode=dark] .c110 .c-body :is(button:not(.c-primary),.c-btn:not(.c-primary),input[type=reset]),
+[data-mode=dark] .c110 input::file-selector-button{
+ background:linear-gradient(var(--c-line),var(--c-tint) 48%,var(--c-paper));
+ border-color:var(--c-line);box-shadow:inset 0 1px #ffffff38;color:var(--c-ink)
+}
+[data-mode=dark] .c110 .c-body button:enabled:active{background:var(--c-main)}
+[data-mode=dark] .c110 :is(.c-field,fieldset) :is(input,textarea,select),
+[data-mode=dark] .c110 fieldset{border-color:var(--c-line)}
+[data-mode=dark] .c110 option:not(:checked){background:var(--c-sheet)}
+[data-mode=dark] .c110 :is(.c-hint,.c-choice:has(:disabled),.c-body a),
+[data-mode=dark] .c110 :is(input,textarea)::placeholder{color:var(--c-ink);opacity:.78}
+[data-mode=dark] .c110 .c-body :focus-visible{outline-color:var(--c-ink)}
