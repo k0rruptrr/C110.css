@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>C110.css — карманный интерфейс</title><link rel="stylesheet" href="c110.css?v=147b">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f1f5fd;color:#122453;font:17px/1.45 Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#f1f5fd;color:#122453;font:17px/1.45 'C110 Bitmap',sans-serif;font-synthesis:none}
 header,main,footer{width:min(1090px,90%);margin:auto}
 header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
 header,footer{padding:22px 0;font:20px 'C110 Bitmap';border-bottom:1px solid #a2b5d2}
@@ -16,9 +16,9 @@ nav a+a{background:white;color:#162e67}nav a:hover{box-shadow:3px 3px #bb376c}
 aside{min-width:0}article.c110{box-shadow:0 0 0 2px #162e67,6px 7px #afc1df;background:white}
 #wall{width:100%;display:block;image-rendering:pixelated}
 .c110 .c-keys a{display:grid;align-items:center}
-.controls{display:flex;gap:12px;margin-top:24px;font-size:14px}
-label{flex:1}select{display:block;margin-top:5px;width:100%;padding:10px 6px;border:1px solid #99aecb;background:white;color:inherit;font-size:16px;border-radius:0}
-details{margin-top:28px}summary{cursor:pointer}code{display:block;font-size:14px;margin-top:12px;overflow-wrap:anywhere;user-select:all}
+.controls{display:flex;gap:12px;margin-top:24px;font-size:16px}
+select,option,code{font-family:inherit}label{flex:1}select{display:block;margin-top:5px;width:100%;padding:10px 6px;border:1px solid #99aecb;background:white;color:inherit;font-size:16px;border-radius:0}
+details{margin-top:28px}summary{cursor:pointer}code{display:block;font-size:16px;margin-top:12px;overflow-wrap:anywhere;user-select:all}
 @media(max-width:760px){main{grid-template-columns:100%;gap:34px;padding:24px 0}header,footer{font-size:16px;padding:15px 0}h1{font-size:22vw}p{margin:10px 0 16px}nav a{padding:10px 13px}details{margin-top:16px}aside{width:min(100%,440px);margin:auto}}
 </style>
 <link rel="stylesheet" href="night.css">
