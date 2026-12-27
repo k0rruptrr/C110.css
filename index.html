@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C110.css — карманный интерфейс</title><link rel="stylesheet" href="c110.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5fd;color:#122453;font:17px/1.45 Arial,sans-serif}
+header,main,footer{width:min(1090px,90%);margin:auto}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{padding:22px 0;font:20px 'C110 Bitmap';border-bottom:1px solid #a2b5d2}
+footer{border-top:1px solid #a2b5d2;border-bottom:none;font-size:17px}
+a{color:inherit;text-underline-offset:4px}
+main{display:grid;grid-template-columns:1fr min(43%,440px);align-items:center;gap:6vw;padding:clamp(40px,9vh,120px) 0}
+h1{font:clamp(76px,11vw,154px)/1 'C110 Bitmap';margin:0;letter-spacing:-.055em}h1 span{color:#bb376c}
+p{max-width:435px;font-size:clamp(17px,1.6vw,21px);margin:18px 0 30px}
+nav{justify-content:start;flex-wrap:wrap}
+nav a{padding:13px 21px;background:#162e67;color:white;text-decoration:none;border:1px solid #162e67;box-shadow:3px 3px #9baed1}
+nav a+a{background:white;color:#162e67}nav a:hover{box-shadow:3px 3px #bb376c}
+aside{min-width:0}article.c110{box-shadow:0 0 0 2px #162e67,6px 7px #afc1df;background:white}
+#wall{width:100%;display:block;image-rendering:pixelated}
+.c110 .c-keys a{display:grid;align-items:center}
+.controls{display:flex;gap:12px;margin-top:24px;font-size:14px}
+label{flex:1}select{display:block;margin-top:5px;width:100%;padding:10px 6px;border:1px solid #99aecb;background:white;color:inherit;font-size:16px;border-radius:0}
+details{margin-top:28px}summary{cursor:pointer}code{display:block;font-size:14px;margin-top:12px;overflow-wrap:anywhere;user-select:all}
+@media(max-width:760px){main{grid-template-columns:100%;gap:34px;padding:24px 0}header,footer{font-size:16px;padding:15px 0}h1{font-size:22vw}p{margin:10px 0 16px}nav a{padding:10px 13px}details{margin-top:16px}aside{width:min(100%,440px);margin:auto}}
+</style>
+<header><b>SGH-C110 / XEDG4</b><a download href="C110-CSS-v05.zip">Скачать ZIP ↓</a></header>
+<main><section><h1>C110<span>.css</span></h1><p>Интерфейс кнопочного Samsung для веба. Шрифты, значки и формы в одном файле CSS.</p>
+<nav><a href="demo.html">Открыть демо</a><a href="c110.css" download>Скачать CSS</a></nav>
+<details><summary>Как подключить</summary><code>&lt;link rel="stylesheet" href="c110.css"&gt;<br>&lt;div class="c110" data-theme="leaf" data-font="thin"&gt;<br>&nbsp;&nbsp;&lt;button&gt;Выбор&lt;/button&gt;<br>&lt;/div&gt;</code></details></section>
+<aside><article class="c110"><div class="c-status"><i class="c-signal"></i><time></time><i class="c-battery"></i></div>
+<div class="c-title">Обои <span id="num">1 / 4</span></div><img id="wall" src="204.gif" alt="Пальмы на закате">
+<div class="c-keys"><a href="demo.html">Меню</a><button id="next">Сменить обои</button></div></article>
+<div class="controls"><label>Тема<select id="theme"><option value="blue">Голубая</option><option value="leaf">Зелёная</option><option value="berry">Ягодная</option></select></label><label>Начертание<select id="face"><option value="regular">Обычное</option><option value="thin">Тонкое</option><option value="bold">Жирное</option></select></label></div></aside></main>
+<footer><span>Korr / v0.5</span><span>Неофициальный проект</span></footer>
+<script src="prefs.js"></script><script>
+if(location.protocol==="file:")document.querySelector("header a").hidden=true
+configure(document.querySelector('article'))
+function clock(){document.querySelector('time').textContent=new Date().toTimeString().slice(0,5)}
+clock();setInterval(clock,10000)
+let i=0
+document.querySelector('#next').onclick=()=>{i=(i+1)%4;const img=document.querySelector('#wall');img.src=(204+i)+'.gif';img.alt=['Пальмы на закате','Дерево','Пляж','Божья коровка'][i];document.querySelector('#num').textContent=(i+1)+' / 4'}
+</script></html>

@@ -1,0 +1,100 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C110.css / Формы</title>
+<link rel="stylesheet" href="c110.css">
+<style>
+[hidden]{display:none!important}
+.c110 .c-display{max-width:560px}
+.c110 .c-status time{margin-left:auto}
+.c110 .c-title{margin:0}
+.c110 .c-menu .c-glyph{margin-right:.2em}
+.c110 .c-menu button{min-height:max(55px,3em)}
+.c110 .c-banner{font-size:1.06em}
+.c110 .c-choice+.c-choice{border-top:1px solid var(--c-line)}
+.c110 .c-choice{padding:0 .18em}
+.c110 .c-form fieldset{padding:.22em .55em}
+.c110 input#digits{font-size:1.28em;text-align:right}
+.c110 #icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:2px}
+#icons button{display:grid;justify-items:center;gap:5px;padding:9px 2px;font-size:16px;--c-unit:34px}
+.c110 .c-keys button{padding:.55em}
+.c110 .c-keys button:last-child{border-left:1px solid #ffffff42}
+.c110 .c-form .c-row{flex-wrap:wrap}
+.c110 .c-row small{font-size:.84em}
+.c110 .c-field small{font-size:.84em}
+.c110 .c-note{font-size:.88em}
+.c110 code{font:inherit;user-select:all}
+.c110 .c-icon{--pixel:1px}
+#popup .c-glyph{--c-unit:64px}
+</style>
+<body class="c110"><main class="c-display">
+<div class="c-status"><i class="c-signal"></i><i class="c-mail"></i><time id="clock"></time><i class="c-battery"></i></div>
+<h1 class="c-title"><span id="heading">C110.css</span><span id="path">0.4</span></h1>
+<div class="c-scroll" id="scroll">
+<section id="home" hidden>
+<h2 class="c-banner" data-icon="settings">Элементы</h2>
+<nav class="c-menu" id="links"></nav></section>
+<section id="wap">
+<h2 class="c-banner" data-icon="web">Профиль WAP</h2>
+<form class="c-body c-form" id="profile">
+<label class="c-field">Имя профиля<input name="title" value="Openwave" required maxlength="24"></label>
+<fieldset><legend>Канал данных</legend>
+<label class="c-choice"><input type="radio" name="bearer" checked value="GPRS">GPRS</label>
+<label class="c-choice"><input type="radio" name="bearer" value="GSM">GSM</label></fieldset>
+<fieldset><legend>Браузер</legend>
+<label class="c-choice"><input type="checkbox" name="images" checked>Показывать картинки</label>
+<label class="c-choice"><input type="checkbox" name="cookies">Принимать cookies</label>
+<label class="c-choice"><input type="checkbox" name="prompt" checked>Запрос при подключении</label>
+</fieldset>
+<label class="c-field">Прокрутка<select name="scroll"><option>Плавная</option><option>По страницам</option></select></label>
+<label class="c-field">Домашняя страница<input type="url" name="url" value="https://example.org" autocapitalize="none"></label>
+<button type="reset">Сбросить профиль</button>
+<small class="c-hint">Демо. Настройки действуют только на этой странице.</small>
+</form></section>
+<section id="sms" hidden>
+<h2 class="c-banner" data-icon="messages">Сообщение</h2>
+<form class="c-body c-form" id="message">
+<label class="c-field">Получатель<input type="tel" placeholder="+7" autocomplete="off"></label>
+<label class="c-field">Текст<textarea id="text" maxlength="160" placeholder="Привет!"></textarea></label>
+<div class="c-row"><span>Символы</span><output id="used">0 / 160</output></div>
+<progress id="bar" max="160" value="0" aria-label="Символы"></progress>
+<label class="c-choice"><input type="checkbox" checked>Сохранить копию</label>
+<button type="reset">Очистить</button></form></section>
+<section id="phone" hidden><h2 class="c-banner" data-icon="contacts">Набор номера</h2>
+<div class="c-body"><label class="c-field">Номер<input id="digits" type="tel" inputmode="tel" maxlength="30" autocomplete="off"></label>
+<div class="c-keypad" id="pad"></div><div class="c-row"><button id="del">Стереть</button><button id="clear">Очистить</button></div>
+<label class="c-choice"><input id="plain" type="checkbox">Серые клавиши</label><p class="c-note">Набор без звонка.</p></div></section>
+<section id="sound" hidden><h2 class="c-banner" data-icon="sound">Звуки</h2>
+<form class="c-body c-form" id="volumeForm"><label for="vol">Громкость</label>
+<div class="c-stepper"><button type="button" id="down" aria-label="Уменьшить"><i class="c-glyph" data-glyph="down"></i></button><input type="number" id="vol" min="0" max="10" value="6" required><button type="button" id="up" aria-label="Увеличить"><i class="c-glyph" data-glyph="up"></i></button></div>
+<input aria-label="Громкость" type="range" id="slider" min="0" max="10" value="6"><progress id="level" aria-label="Уровень" max="10" value="6"></progress>
+<fieldset><legend>Уведомления</legend><label class="c-choice"><input id="all" type="checkbox">Все</label>
+<label class="c-choice"><input class="sound" type="checkbox" checked>Сообщения</label>
+<label class="c-choice"><input class="sound" type="checkbox">Клавиатура</label>
+<label class="c-choice"><input type="checkbox" disabled>Недоступно</label></fieldset>
+<button type="reset">По умолчанию</button></form></section>
+<section id="fields" hidden><h2 class="c-banner" data-icon="clock">Поля и кнопки</h2>
+<form class="c-body c-form" id="inputs" autocomplete="off">
+<label class="c-field">Поиск<input type="search" placeholder="Поиск"></label>
+<label class="c-field">Почта<input type="email" placeholder="name@example.org"></label>
+<label class="c-field">Пароль<input type="password" placeholder="Демо"></label>
+<label class="c-field">Дата<input type="date"></label>
+<label class="c-field">Время<input type="time"></label>
+<label class="c-field">Встреча<input type="datetime-local"></label>
+<label class="c-field">Месяц<input type="month"></label>
+<label class="c-field">Неделя<input type="week"></label>
+<label class="c-field">Цвет<input type="color" value="#267fab"></label>
+<label class="c-field">Файл<input type="file"></label>
+<label class="c-field">Список<select multiple size="3"><option selected>Телефон</option><option>Дом</option><option>Работа</option></select></label>
+<label class="c-field">Только чтение<input readonly value="C110XEDG4"></label>
+<label class="c-field">Ошибка<input aria-invalid="true" value="123" aria-describedby="err"><small id="err" class="c-error">Пример ошибки ввода</small></label>
+<details><summary>Память</summary><meter value="0.4" aria-label="Заполнено 40 процентов"></meter></details>
+<input type="submit" value="Проверить"><input type="reset" value="Сбросить"><button disabled>Недоступно</button></form></section>
+<section id="iconsPage" hidden><h2 class="c-banner" data-icon="fun">Графика ROM</h2><div id="icons"></div></section>
+<section id="prefs" hidden><h2 class="c-banner" data-icon="settings">Оформление</h2>
+<div class="c-body"><label class="c-field">Цвет<select id="theme"><option value="blue">Голубой</option><option value="berry">Ягодный</option><option value="leaf">Зелёный</option></select></label>
+<label class="c-field">Начертание<select id="face"><option value="regular">Обычное</option><option value="thin">Тонкое</option><option value="bold">Жирное</option></select></label><label class="c-field">Размер<input type="range" id="size" min="16" max="25" value="20"></label>
+<button id="defaults">Вернуть исходные</button>
+<p class="c-note">Картинки из прошивки Samsung C110. Раскладка экранов и поведение форм сделаны для веба.</p></div></section>
+</div>
+<footer class="c-keys"><button id="action">Сохранить</button><button id="back">Меню</button></footer>
+</main>
+<dialog id="popup" aria-labelledby="popupTitle"><h2 class="c-title" id="popupTitle"></h2><div id="content" class="c-body"></div><form method="dialog" class="c-keys"><button>Закрыть</button></form></dialog>
+<script src="prefs.js"></script><script src="demo.js"></script></body></html>
