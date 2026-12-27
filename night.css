@@ -1,4 +1,4 @@
-#mode{min-height:44px}
+.controls select{min-height:44px}
 .controls{flex-wrap:wrap}
 .controls label{min-width:120px}
 @media(max-width:480px){.controls label:last-child{flex-basis:100%}}
