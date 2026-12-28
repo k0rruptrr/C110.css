@@ -38,5 +38,6 @@
  body:not(.c110) h1{font-size:var(--rom-title,96px);letter-spacing:0}
  body .c110,body.c110,.catalog #links button{font-size:var(--rom-display,16px)}
  .c110 :is(.c-status,.c-title,.c-banner,.c-row small,.c-field small,.c-note,.c-hint,.c-badge),.c110 input#digits{font-size:inherit}
+ .c110 .c-banner[data-icon],.c110 .c-title{text-shadow:1px 1px #102043}
  body,body *{font-synthesis:none;-webkit-font-smoothing:none}
 }

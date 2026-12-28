@@ -39,26 +39,26 @@
  .catalog #links button[aria-current=page]{background:var(--c-hot);color:white}
  .catalog #links button:is(:hover,:focus-visible){background:var(--c-main);color:white}
  .catalog #links button:focus-visible{outline:2px solid white;outline-offset:-5px}
- .catalog #links button::after{content:attr(data-key);position:absolute;top:7px;left:10px;font-size:var(--rom-ui,16px);opacity:.8}
+ .catalog #links button::after{content:attr(data-key);transform:none;border:0;width:auto;height:auto;position:absolute;top:7px;left:10px;font-size:var(--rom-ui,16px);opacity:.8}
  .catalog #links .c-glyph{display:none}
  .catalog #links .c-icon{display:inline-block;font-size:clamp(22px,3.8vh,34px)}
  #shortcuts{display:block;text-align:center;background:var(--c-tint);padding:.5em;font-size:var(--rom-ui,16px);border-top:1px solid var(--c-line)}
  #scroll:not(.catalog) #shortcuts{display:none}
 }
 </style>
-<link rel="stylesheet" href="assets/night.css?v=grid1">
+<link rel="stylesheet" href="assets/night.css?v=grid2">
 <link rel="stylesheet" href="assets/picker.css">
 <script defer src="assets/picker.js"></script>
 <script src="assets/prefs.js?v=grid1"></script>
 <body class="c110"><main class="c-display">
 <div class="c-status"><i class="c-signal"></i><i class="c-mail"></i><time id="clock"></time><i class="c-battery"></i></div>
 <h1 class="c-title"><span id="heading">C110.css</span><span id="path">0.6</span></h1>
-<div class="c-scroll catalog" id="scroll">
+<div class="c-scroll" id="scroll">
 <section id="home">
 <h2 class="c-banner" data-icon="settings">Элементы</h2>
 <nav class="c-menu" id="links" aria-label="Разделы"></nav>
 <div id="shortcuts">1–8 · Быстрый выбор　 /　 Стрелки · Навигация　 /　 Enter · Открыть</div></section>
-<section id="wap">
+<section id="wap" hidden>
 <h2 class="c-banner" data-icon="web">Профиль WAP</h2>
 <form class="c-body c-form" id="profile">
 <label class="c-field">Имя профиля<input name="title" value="Openwave" required maxlength="24"></label>
