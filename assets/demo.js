@@ -11,15 +11,19 @@ let page=0,last=0
 function visit(j){
  page=j;if(j>=0)last=j
  pages.forEach(([id],i)=>$(id).hidden=i!==j)
- $('home').hidden=j!==-1
- $('heading').textContent=j<0?'C110.css':'Формы'
+ $('scroll').classList.toggle('catalog',j===-1)
+ if(j>=0)$(pages[j][0]).scrollTop=0
+ else $('home').scrollTop=0
+ $('heading').textContent=j<0?'C110.css':pages[j][1]
  $('path').textContent=j<0?'0.6':'1.'+(j+1)
  $('action').textContent=j<0?'Выбор':pages[j][3]
  $('back').textContent=j<0?'На сайт':'Меню'
  $('scroll').scrollTop=0
  ;[...$('links').children].forEach((el,i)=>el.setAttribute('aria-current',i===last?'page':'false'))
 }
-pages.forEach(([,t,n],j)=>{const b=document.createElement('button');b.innerHTML=sym(n)+t;b.onclick=()=>visit(j);$('links').append(b)})
+pages.forEach(([,t,n],j)=>{const b=document.createElement('button');b.dataset.key=j+1
+ const icon=$(pages[j][0]).querySelector('.c-banner').dataset.icon
+ b.innerHTML=sym(n)+'<i aria-hidden="true" class="c-icon" data-icon="'+icon+'"></i>'+t;b.onclick=()=>visit(j);$('links').append(b)})
 $('back').onclick=()=>page<0?location.assign('index.html'):visit(-1)
 $('action').onclick=async()=>{
  if(page===-1)return visit(last)
@@ -70,6 +74,23 @@ for(const [id,name] of glyphs){
  $('icons').append(b)
 }
 document.addEventListener('keydown',e=>{if($('popup').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
- if(e.key==='Escape')$('back').click()
- if(page===-1&&/^[1-8]$/.test(e.key))visit(+e.key-1)})
+ if(page===-1 && !e.altKey && !e.ctrlKey && !e.metaKey){
+   const menu=$('links'),cols=getComputedStyle(menu).display==='grid'?4:1
+   const step={ArrowLeft:-1,ArrowRight:1,ArrowDown:cols,ArrowUp:-cols}[e.key]
+   if(step){
+     e.preventDefault()
+     const current=[...menu.children].indexOf(document.activeElement)
+     const next=((current<0?last:current)+step+pages.length)%pages.length
+     menu.children[next].focus()
+     return
+   }
+   if(e.key==='Enter'&&e.target===document.body)return visit(last)
+ }
+ if(e.key==='Escape'&&!e.defaultPrevented)$('back').click()
+ if(page===-1&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[1-8]$/.test(e.key))visit(+e.key-1)})
+$('links').addEventListener('focusin',e=>{
+ if(page!==-1)return
+ last=Number(e.target.dataset.key)-1
+ ;[...$('links').children].forEach((el,i)=>el.setAttribute('aria-current',i===last?'page':'false'))
+})
 visit(location.hash==='#waiting'?7:-1)

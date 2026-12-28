@@ -30,3 +30,13 @@
 [data-mode=dark] .c110 :is(.c-hint,.c-choice:has(:disabled),.c-body a),
 [data-mode=dark] .c110 :is(input,textarea)::placeholder{color:var(--c-ink);opacity:.78}
 [data-mode=dark] .c110 .c-body :focus-visible{outline-color:var(--c-ink)}
+
+@media(min-width:760px){
+ body:not(.c110),body:not(.c110) :is(header,footer,p,select,code,.controls),#shortcuts,#icons button,.catalog #links button::after,#scroll:not(.catalog) #links button{
+   font-size:var(--rom-ui,16px)
+ }
+ body:not(.c110) h1{font-size:var(--rom-title,96px);letter-spacing:0}
+ body .c110,body.c110,.catalog #links button{font-size:var(--rom-display,16px)}
+ .c110 :is(.c-status,.c-title,.c-banner,.c-row small,.c-field small,.c-note,.c-hint,.c-badge),.c110 input#digits{font-size:inherit}
+ body,body *{font-synthesis:none;-webkit-font-smoothing:none}
+}

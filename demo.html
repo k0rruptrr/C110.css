@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C110.css / Формы</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C110.css / Демо</title>
 <link rel="stylesheet" href="c110.css?v=06">
 <style>
 [hidden]{display:none!important}
@@ -23,18 +23,41 @@
 .c110 code{font:inherit;user-select:all}
 .c110 .c-icon{--pixel:1px}
 #popup .c-glyph{--c-unit:64px}
+#links .c-icon,#shortcuts{display:none}
+#scroll:not(.catalog) #home{display:none}
+@media(min-width:760px){
+ body.c110{display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:var(--c-sheet,#122342)}
+ .c110 .c-display{max-width:1120px;width:96%;height:min(820px,96vh);height:min(820px,96dvh);box-shadow:0 0 0 2px var(--c-line),6px 6px var(--c-dark)}
+ #scroll{display:grid;grid-template-columns:clamp(245px,27%,320px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ #scroll>section{overflow:auto;min-width:0;scrollbar-width:thin}
+ #scroll:not(.catalog) #home{display:block;border-right:2px solid var(--c-line);background:var(--c-tint)}
+ #scroll:not(.catalog) #links button{font-size:var(--rom-ui,16px)}
+ #scroll.catalog{grid-template-columns:1fr}
+ .catalog #home{display:flex;flex-direction:column}
+ .catalog #links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--c-line);flex:auto}
+ .catalog #links button{position:relative;flex-direction:column;justify-content:center;text-align:center;min-height:134px;padding:.7em .25em;gap:.45em;font-size:var(--rom-display,16px);background:var(--c-paper);border:0}
+ .catalog #links button[aria-current=page]{background:var(--c-hot);color:white}
+ .catalog #links button:is(:hover,:focus-visible){background:var(--c-main);color:white}
+ .catalog #links button:focus-visible{outline:2px solid white;outline-offset:-5px}
+ .catalog #links button::after{content:attr(data-key);position:absolute;top:7px;left:10px;font-size:var(--rom-ui,16px);opacity:.8}
+ .catalog #links .c-glyph{display:none}
+ .catalog #links .c-icon{display:inline-block;font-size:clamp(22px,3.8vh,34px)}
+ #shortcuts{display:block;text-align:center;background:var(--c-tint);padding:.5em;font-size:var(--rom-ui,16px);border-top:1px solid var(--c-line)}
+ #scroll:not(.catalog) #shortcuts{display:none}
+}
 </style>
-<link rel="stylesheet" href="assets/night.css">
+<link rel="stylesheet" href="assets/night.css?v=grid1">
 <link rel="stylesheet" href="assets/picker.css">
 <script defer src="assets/picker.js"></script>
-<script src="assets/prefs.js?v=night1"></script>
+<script src="assets/prefs.js?v=grid1"></script>
 <body class="c110"><main class="c-display">
 <div class="c-status"><i class="c-signal"></i><i class="c-mail"></i><time id="clock"></time><i class="c-battery"></i></div>
 <h1 class="c-title"><span id="heading">C110.css</span><span id="path">0.6</span></h1>
-<div class="c-scroll" id="scroll">
-<section id="home" hidden>
+<div class="c-scroll catalog" id="scroll">
+<section id="home">
 <h2 class="c-banner" data-icon="settings">Элементы</h2>
-<nav class="c-menu" id="links"></nav></section>
+<nav class="c-menu" id="links" aria-label="Разделы"></nav>
+<div id="shortcuts">1–8 · Быстрый выбор　 /　 Стрелки · Навигация　 /　 Enter · Открыть</div></section>
 <section id="wap">
 <h2 class="c-banner" data-icon="web">Профиль WAP</h2>
 <form class="c-body c-form" id="profile">
@@ -103,11 +126,11 @@
 </div></section>
 <section id="prefs" hidden><h2 class="c-banner" data-icon="settings">Оформление</h2>
 <div class="c-body"><label class="c-field">Режим<select id="mode"><option value="auto">Авто</option><option value="light">Светлый</option><option value="dark">Тёмный</option></select></label><label class="c-field">Цвет<select id="theme"><option value="blue">Голубой</option><option value="berry">Ягодный</option><option value="leaf">Зелёный</option></select></label>
-<label class="c-field">Начертание<select id="face"><option value="regular">Обычное</option><option value="thin">Тонкое</option><option value="bold">Жирное</option></select></label><label class="c-field">Размер<input type="range" id="size" min="16" max="25" value="20"></label>
+<label class="c-field">Начертание<select id="face"><option value="regular">Обычное</option><option value="thin">Тонкое</option><option value="bold">Жирное</option></select></label><label class="c-field">Размер (на ПК — по сетке шрифта)<input type="range" id="size" min="16" max="32" value="20"></label>
 <button id="defaults">Вернуть исходные</button>
 <p class="c-note">Картинки из прошивки Samsung C110. Раскладка экранов и поведение форм сделаны для веба.</p></div></section>
 </div>
 <footer class="c-keys"><button id="action">Сохранить</button><button id="back">Меню</button></footer>
 </main>
 <dialog id="popup" aria-labelledby="popupTitle"><h2 class="c-title" id="popupTitle"></h2><div id="content" class="c-body"></div><form method="dialog" class="c-keys"><button>Закрыть</button></form></dialog>
-<script src="assets/demo.js?v=06"></script></body></html>
+<script src="assets/demo.js?v=06grid"></script></body></html>
