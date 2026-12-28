@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="202" height="44" viewBox="0 0 202 44">
+  <title>Открыть демо</title>
+  <rect x="1" y="1" width="200" height="42" rx="8" fill="#163778" stroke="#90b5fa" stroke-width="2"/>
+  <path fill="#94efca" d="M19 14h4v4h4v8h-4v4h-4zM27 20h4v4h-4z"/>
+  <text x="44" y="28" fill="white" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="17">Открыть демо</text>
+</svg>

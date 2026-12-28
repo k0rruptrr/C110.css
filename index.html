@@ -21,16 +21,16 @@ select,option,code{font-family:inherit}label{flex:1}select{display:block;margin-
 details{margin-top:28px}summary{cursor:pointer}code{display:block;font-size:16px;margin-top:12px;overflow-wrap:anywhere;user-select:all}
 @media(max-width:760px){main{grid-template-columns:100%;gap:34px;padding:24px 0}header,footer{font-size:16px;padding:15px 0}h1{font-size:22vw}p{margin:10px 0 16px}nav a{padding:10px 13px}details{margin-top:16px}aside{width:min(100%,440px);margin:auto}}
 </style>
-<link rel="stylesheet" href="night.css">
-<link rel="stylesheet" href="picker.css">
-<script defer src="picker.js"></script>
-<script src="prefs.js?v=night1"></script>
+<link rel="stylesheet" href="assets/night.css">
+<link rel="stylesheet" href="assets/picker.css">
+<script defer src="assets/picker.js"></script>
+<script src="assets/prefs.js?v=night1"></script>
 <header><b>SGH-C110 / XEDG4</b><a download href="C110-CSS-v06.zip?v=06b">Скачать ZIP ↓</a></header>
 <main><section><h1>C110<span>.css</span></h1><p>Интерфейс кнопочного Samsung для веба. Шрифты, значки и формы в одном файле CSS.</p>
 <nav><a href="demo.html">Открыть демо</a><a href="c110.css?v=06" download>Скачать CSS</a></nav>
 <details><summary>Как подключить</summary><code>&lt;link rel="stylesheet" href="c110.css?v=06"&gt;<br>&lt;div class="c110" data-theme="leaf" data-font="thin"&gt;<br>&nbsp;&nbsp;&lt;button&gt;Выбор&lt;/button&gt;<br>&lt;/div&gt;</code></details></section>
 <aside><article class="c110"><div class="c-status"><i class="c-signal"></i><time></time><i class="c-battery"></i></div>
-<div class="c-title">Обои <span id="num">1 / 4</span></div><img id="wall" src="204.gif" alt="Пальмы на закате">
+<div class="c-title">Обои <span id="num">1 / 4</span></div><img id="wall" src="assets/204.gif" alt="Пальмы на закате">
 <div class="c-keys"><a href="demo.html">Меню</a><button id="next">Сменить обои</button></div></article>
 <div class="controls"><label>Тема<select id="theme"><option value="blue">Голубая</option><option value="leaf">Зелёная</option><option value="berry">Ягодная</option></select></label><label>Начертание<select id="face"><option value="regular">Обычное</option><option value="thin">Тонкое</option><option value="bold">Жирное</option></select></label><label class="c-field">Режим<select id="mode"><option value="auto">Авто</option><option value="light">Светлый</option><option value="dark">Тёмный</option></select></label></div></aside></main>
 <footer><span>Korr / v0.6</span><span>Неофициальный проект</span></footer>
@@ -40,5 +40,5 @@ configure(document.querySelector('article'))
 function clock(){document.querySelector('time').textContent=new Date().toTimeString().slice(0,5)}
 clock();setInterval(clock,10000)
 let i=0
-document.querySelector('#next').onclick=()=>{i=(i+1)%4;const img=document.querySelector('#wall');img.src=(204+i)+'.gif';img.alt=['Пальмы на закате','Дерево','Пляж','Божья коровка'][i];document.querySelector('#num').textContent=(i+1)+' / 4'}
+document.querySelector('#next').onclick=()=>{i=(i+1)%4;const img=document.querySelector('#wall');img.src='assets/'+(204+i)+'.gif';img.alt=['Пальмы на закате','Дерево','Пляж','Божья коровка'][i];document.querySelector('#num').textContent=(i+1)+' / 4'}
 </script></html>
