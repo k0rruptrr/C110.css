@@ -31,12 +31,11 @@ function configure(root){
  let p={}
  try{p=JSON.parse(localStorage.c110prefs)||{}}catch{}
  theme.value=p.theme||'blue';face.value=p.font||'regular'
- if(size&&p.size)size.value=p.size
+ if(size&&p.size){size.value=p.size;p.size=size.value}
  function render(){
  root.dataset.theme=p.theme=theme.value
  root.dataset.font=p.font=face.value
  root.style.setProperty('--c-size',p.size?p.size+'px':'')
- alignBitmapFonts()
  try{localStorage.c110prefs=JSON.stringify(p)}catch{}
  }
  theme.onchange=face.onchange=render
@@ -46,27 +45,3 @@ function configure(root){
  }
  render()
 }
-
-// One pixel of the SGH-C110 glyph grid is 1/16 em in all three ROM fonts.
-function alignBitmapFonts(){
- const root=document.documentElement
- const dpr=window.devicePixelRatio || 1
- const snap=px=>16*Math.max(1,Math.round(px*dpr/16))/dpr+'px'
- root.style.setProperty('--rom-ui',snap(18))
- root.style.setProperty('--rom-title',snap(Math.min(144,innerWidth*.105)))
- const display=document.querySelector('.c110')
- if(display){
-   const requested=parseFloat(display.style.getPropertyValue('--c-size'))||20
-   root.style.setProperty('--rom-display',snap(requested))
- }
-}
-window.addEventListener('resize',alignBitmapFonts)
-window.addEventListener('pageshow',alignBitmapFonts)
-function watchResolution(){
- matchMedia('(resolution: '+window.devicePixelRatio+'dppx)').addEventListener('change',()=>{
-   alignBitmapFonts()
-   watchResolution()
- },{once:true})
-}
-watchResolution()
-alignBitmapFonts()

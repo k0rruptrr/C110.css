@@ -1,8 +1,8 @@
 const glyphs=[[6, "signal"], [17, "battery"], [20, "bell"], [21, "mail"], [47, "indicator"], [50, "gprs"], [52, "lock"], [71, "radio-on"], [72, "radio-off"], [145, "up"], [146, "down"], [147, "level"], [359, "checked"], [360, "unchecked"], [361, "missed"], [362, "outgoing"], [363, "incoming"], [365, "alarm"], [681, "rise"], [682, "right"], [683, "fall"], [691, "letter"], [692, "opened"], [693, "unsent"], [694, "message"], [695, "draft"], [696, "inbox"], [697, "unknown"], [698, "disc"], [699, "disc-x"], [700, "mobile"], [701, "work"], [702, "home"], [703, "email"], [704, "mobile-grey"], [705, "work-grey"], [706, "home-grey"], [707, "email-grey"], [323, "key-1"], [335, "plain-1"], [324, "key-2"], [336, "plain-2"], [325, "key-3"], [337, "plain-3"], [326, "key-4"], [338, "plain-4"], [327, "key-5"], [339, "plain-5"], [328, "key-6"], [340, "plain-6"], [329, "key-7"], [341, "plain-7"], [330, "key-8"], [342, "plain-8"], [331, "key-9"], [343, "plain-9"], [332, "key-0"], [344, "plain-0"], [333, "key-star"], [345, "plain-star"], [334, "key-hash"], [346, "plain-hash"]]
 const $=id=>document.getElementById(id),pages=[
- ['wap','Профиль WAP','lock','Сохранить'],['sms','Сообщение','letter','Копировать'],
- ['phone','Набор номера','mobile','Копировать'],['sound','Звуки','bell','Проверить'],
- ['fields','Поля и кнопки','draft','Проверить'],['iconsPage','Графика ROM','checked','Меню'],['prefs','Оформление','home','Готово'],['waiting','Ожидание','indicator','Пауза']]
+ ['wap','Флажки и списки','lock','Сохранить'],['sms','Ввод текста','letter','Копировать'],
+ ['phone','Цифровая клавиатура','mobile','Копировать'],['sound','Ползунки и шкалы','bell','Проверить'],
+ ['fields','Поля и кнопки','draft','Проверить'],['iconsPage','Значки ROM','checked','Меню'],['prefs','Темы и шрифты','home','Готово'],['waiting','Индикаторы загрузки','indicator','Пауза']]
 const sym=n=>'<i aria-hidden="true" class="c-glyph" data-glyph="'+n+'"></i>'
 function time(){$('clock').textContent=new Date().toTimeString().slice(0,5)}
 time();setInterval(time,15000)
